@@ -1,6 +1,6 @@
 Name:           nfs4-acl-tools
 Version:        0.3.3
-Release:        10%{?dist}
+Release:        13%{?dist}
 Summary:        The nfs4 ACL tools
 Group:          Applications/System
 License:        BSD
@@ -14,6 +14,7 @@ BuildRequires: libattr-devel
 
 Patch001: nfs4acl-0.3.3-ace.patch
 Patch002: nfs4acl-0.3.3-memleak.patch
+Patch003: nfs4acl-0.3.3-infile-segfault.patch
 
 Patch100: nfs4acl-0.2.0-compile.patch
 
@@ -26,6 +27,7 @@ NFSv4 client.
 
 %patch001 -p1
 %patch002 -p1
+%patch003 -p1
 
 %patch100 -p1
 
@@ -58,6 +60,15 @@ rm -rf %{buildroot}
 %{_mandir}/man5/*
 
 %changelog
+* Sat Feb 22 2014 Steve Dickson <steved@redhat.com> 0.3.3-13
+- Fixed segfault when inputting a file (bz 882068)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.3.3-12
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.3.3-11
+- Mass rebuild 2013-12-27
+
 * Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.3.3-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
