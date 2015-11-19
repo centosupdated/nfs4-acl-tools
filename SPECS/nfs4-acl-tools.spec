@@ -1,6 +1,6 @@
 Name:           nfs4-acl-tools
 Version:        0.3.3
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        The nfs4 ACL tools
 Group:          Applications/System
 License:        BSD
@@ -15,6 +15,7 @@ BuildRequires: libattr-devel
 Patch001: nfs4acl-0.3.3-ace.patch
 Patch002: nfs4acl-0.3.3-memleak.patch
 Patch003: nfs4acl-0.3.3-infile-segfault.patch
+Patch004: nfs4-acl-tools-0.3.3-DENY-ace-for-DELETE-WRITE_OWNE.patch
 
 Patch100: nfs4acl-0.2.0-compile.patch
 
@@ -28,6 +29,8 @@ NFSv4 client.
 %patch001 -p1
 %patch002 -p1
 %patch003 -p1
+# 1160463 - nfs4_setfacl, nfs4_getfacl ignores DENY ace for DELETE
+%patch004 -p1
 
 %patch100 -p1
 
@@ -60,6 +63,9 @@ rm -rf %{buildroot}
 %{_mandir}/man5/*
 
 %changelog
+* Thu Jul 30 2015 Steve Dickson <steved@redhat.com> 0.3.3-14
+- Handle the setting of DENY ace for DELETE, WRITE_OWNER (bz 1160463)
+
 * Sat Feb 22 2014 Steve Dickson <steved@redhat.com> 0.3.3-13
 - Fixed segfault when inputting a file (bz 882068)
 
