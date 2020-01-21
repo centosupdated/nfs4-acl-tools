@@ -1,6 +1,6 @@
 Name:           nfs4-acl-tools
 Version:        0.3.5
-Release:        0%{?dist}
+Release:        3%{?dist}
 Summary:        The nfs4 ACL tools
 Group:          Applications/System
 License:        BSD
@@ -10,12 +10,15 @@ Source0:        http://linux-nfs.org/~bfields/nfs4-acl-tools/%{name}-%{version}.
 BuildRequires: libtool
 BuildRequires: libattr-devel
 
+Patch001: nfs4-acl-tools-0.3.5-c-option.patch
+Patch002: nfs4-acl-tools-0.3.5-setfacl-skip-comment.patch
+
 %description
 This package contains commandline ACL utilities for the Linux
 NFSv4 client.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 %configure \
@@ -41,6 +44,16 @@ rm -rf %{buildroot}
 %{_mandir}/man5/*
 
 %changelog
+* Thu Jul 18 2019 Steve Dickson <steved@redhat.com>  0.3.5-2
+Gating tests: add gating.yaml (bz 1681966)
+
+* Wed Jul 17 2019 Steve Dickson <steved@redhat.com>  0.3.5-2
+- nfs4_getfacl: Add new option -c/--omit-header (bz 1698281)
+- nfs4_setfacl: Skip comment field while reading ACE(s) (bz 1687299)
+
+* Wed Jul 17 2019 Steve Dickson <steved@redhat.com>  0.3.5-1
+- Gating tests: run tests from tests namespace (bz 1681966)
+
 * Sat Oct  6 2018 Steve Dickson <steved@redhat.com>  0.3.5-0
 - Updated to the latest upstream release: 0.3.5 (bz 1630606)
 
