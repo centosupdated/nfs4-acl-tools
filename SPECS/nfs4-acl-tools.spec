@@ -1,6 +1,6 @@
 Name:           nfs4-acl-tools
-Version:        0.3.5
-Release:        8%{?dist}
+Version:        0.4.2
+Release:        0%{?dist}
 Summary:        The nfs4 ACL tools
 License:        BSD
 URL:            http://git.linux-nfs.org/?p=bfields/nfs4-acl-tools.git;a=summary
@@ -9,11 +9,6 @@ Source0:        http://linux-nfs.org/~bfields/nfs4-acl-tools/%{name}-%{version}.
 BuildRequires: make
 BuildRequires: libtool
 BuildRequires: libattr-devel
-
-#
-# RHEL9.0
-#
-Patch001: nfs4-acl-tools-0.3.5-ace-reads.patch
 
 %description
 This package contains commandline ACL utilities for the Linux
@@ -42,6 +37,9 @@ make DESTDIR=%{buildroot} install
 %{_mandir}/man5/*
 
 %changelog
+* Tue Nov 15 2022 Steve Dickson <steved@redhat.com> - 0.4.2-0
+- Updated to the latest upstream release: nfs4-acl-tools-0.4.2 (bz 2059052)
+
 * Wed Aug 18 2021 Steve Dickson <steved@redhat.com> - 0.3.5-8
 - nfs4_setfacl: Skip comment field while reading ACE(s) (bz 1970815)
 
